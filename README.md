@@ -4,7 +4,7 @@
 
 ### CORE CONCEPT
 
-a private and encrypted P2P chatting service (lowercase "private" means low-key)
+a private and encrypted P2P chatting service
 ### tech stack
 
 #### infrastructure
