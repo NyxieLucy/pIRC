@@ -14,7 +14,7 @@ a private and encrypted P2P chatting service
 
 ### GOALS
 
-[ ] setup/organize the repo
-[ ] create a minimal Interface (blank)
-[ ] add sections
-[ ] add the ability to write input and display it
+* [ ] setup/organize the repo
+* [ ] create a minimal Interface (blank)
+* [ ] add sections
+* [ ] add the ability to write input and display it
