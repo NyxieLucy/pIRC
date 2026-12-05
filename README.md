@@ -5,6 +5,7 @@
 ### CORE CONCEPT
 
 a private and encrypted P2P chatting service
+
 ### tech stack
 
 #### infrastructure
@@ -17,4 +18,3 @@ a private and encrypted P2P chatting service
 [ ] create a minimal Interface (blank)
 [ ] add sections
 [ ] add the ability to write input and display it
-[ ]
