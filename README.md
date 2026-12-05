@@ -1,11 +1,10 @@
 # OVERVIEW
 
-## pIRC: private INTERNET RELAY CHAT (lowercase "private" means low-key)
+## pIRC: private INTERNET RELAY CHAT
 
 ### CORE CONCEPT
 
-a private and encrypted P2P chatting service
-
+a private and encrypted P2P chatting service (lowercase "private" means low-key)
 ### tech stack
 
 #### infrastructure
