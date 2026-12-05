@@ -1,10 +1,10 @@
 # OVERVIEW
 
-## pIRC: PRIVATE ... ... CHAT
+## pIRC: private INTERNET RELAY CHAT (lowercase "private" means low-key)
 
 ### CORE CONCEPT
 
-a private encrypted peer to peer service
+a private and encrypted P2P chatting service
 
 ### tech stack
 
@@ -14,6 +14,7 @@ a private encrypted peer to peer service
 
 ### GOALS
 
+[ ] setup/organize the repo
 [ ] create a minimal Interface (blank)
 [ ] add sections
 [ ] add the ability to write input and display it
