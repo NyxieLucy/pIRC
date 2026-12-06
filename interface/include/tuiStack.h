@@ -50,4 +50,9 @@ typedef struct {
  */
 RGBColor rgbSetter(uint8_t r, uint8_t g, uint8_t b);
 
+/**
+ * @brief Start the interactive TUI loop. Blocks until the user quits.
+ */
+void InnitInter(void);
+
 #endif

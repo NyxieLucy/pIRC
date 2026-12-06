@@ -23,8 +23,8 @@ reserved for it.
 #### User Interface
 
 * Language: C (C11)
-* Rendering: a custom terminal UI built directly on ANSI escape sequences
-  and termios, no external TUI library
+* Rendering: ncurses, which handles drawing characters, the cursor and
+  restoring the terminal when the program exits
 * Documentation: Doxygen-style comments in the headers and sources
 
 ### repository layout
@@ -40,12 +40,21 @@ tests/           test suite (to be added)
 
 ### building
 
-There is no build system yet. A single translation unit can be compiled
-directly once a compiler is present:
+There is no build system yet. `tests/compile.sh` compiles both source files
+and links against ncurses:
 
 ```sh
-cc -std=c11 interface/src/main.c -o pirc
+cd tests
+./compile.sh      # creates terminal, terminal2, terminal3, ...
+./terminal        # run the newest one it printed
 ```
+
+### how the interface works
+
+`interface/src/main.c` just calls `InnitInter()`. That function starts
+ncurses, prints a title, and enters `InputStuff()`, a loop that waits for a
+key with `getch()`, draws it with `addch()`, and repeats until Escape is
+pressed. On exit `endwin()` restores the terminal.
 
 ### documentation
 
@@ -55,7 +64,7 @@ cc -std=c11 interface/src/main.c -o pirc
 ### GOALS
 
 * [x] setup/organize the repo
-* [ ] create a minimal Interface (blank)
-* [ ] add sections
-* [ ] add the ability to write input and display it
+* [x] create a minimal Interface (blank)
+* [x] add sections
+* [x] add the ability to write input and display it
 * [ ] implement the peer-to-peer encrypted transport

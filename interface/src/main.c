@@ -1,12 +1,6 @@
+#include "tuiStack.h"
 
-#include <ncurses.h>
-#include <termios.h>
-
-int main() {
-  initscr();
-  printw("testing");
-  refresh();
-  getch();
-  endwin();
+int main(void) {
+  InnitInter();
   return 0;
 }
