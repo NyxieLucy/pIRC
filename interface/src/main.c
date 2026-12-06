@@ -1,12 +1,12 @@
 
-#include "../include/tuiStack.h"
-#include <stdint.h>
-#include <stdio.h>
+#include <ncurses.h>
 #include <termios.h>
 
-/**
- * @brief Prompt the user for RGB values and build a colour from them.
- *
- * @return 0 on success.
- */
-int main() { return 0; }
+int main() {
+  initscr();
+  printw("testing");
+  refresh();
+  getch();
+  endwin();
+  return 0;
+}
