@@ -65,7 +65,7 @@ pressed. On exit `endwin()` restores the terminal.
 
 * [x] setup/organize the repo
 * [x] create a minimal Interface (blank)
-* [x] add sections
+* [ ] add sections
 * [x] add the ability to write input and display it
 * [ ] divide the layout screen
 * [ ] implement the peer-to-peer encrypted transport
