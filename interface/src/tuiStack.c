@@ -8,6 +8,7 @@
 
 /* ASCII code of the Escape key; pressing it quits the UI. */
 #define KEY_ESC 27
+#define SIDEBAR_WIDTH 12
 
 /*
  * getch() blocks until a key is available.
@@ -23,22 +24,24 @@ static void InputStuff(void) {
     refresh();
   }
 }
-
 /*
  *Start the pIRC terminal UI and block until the user quits.
  */
+
 void InnitInter(void) {
   initscr();            /* enter full-screen curses mode */
   cbreak();             /* keys arrive without waiting for Enter */
   noecho();             /* we draw keys ourselves, so don't auto-echo */
   keypad(stdscr, TRUE); /* recognise special keys like arrows/backspace */
   curs_set(1);          /* show the cursor */
-
-  mvprintw(0, 0, "pIRC - type something, ESC to quit");
-  move(1, 0); /* typing starts on row 1, under the title */
+  WINDOW *sideBar = newwin(LINES, SIDEBAR_WIDTH, 0, 0);
+  box(sideBar, 0, 0);
+  mvwprintw(sideBar, 1, 1, "navigation");
+  wrefresh(sideBar);
+  move(1, SIDEBAR_WIDTH + 1); /* typing starts on row 1, under the title */
   refresh();
 
   InputStuff();
-
+  delwin(sideBar);
   endwin(); /* restore the normal terminal */
 }
