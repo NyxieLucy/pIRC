@@ -1,6 +1,13 @@
-#include "tuiStack.h"
+#include "../include/commandLine.h"
+#include "../include/tuiStack.h"
 
-int main(void) {
-  InnitInter();
-  return 0;
+int main(int argc, char *argv[]) {
+  if (argc == 1) {
+    InnitInter();
+    return 0;
+  } else {
+    for (int i = 1; i < argc; i++) {
+      commandLineStuff(argv[i]);
+    }
+  }
 }

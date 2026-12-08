@@ -17,14 +17,6 @@
 #include <termios.h>
 
 /**
- * @brief Size of the terminal viewport in character cells.
- */
-typedef struct {
-  int height; /**< Number of rows. */
-  int width;  /**< Number of columns. */
-} Dimensions;
-
-/**
  * @brief A 24-bit colour split into its red, green and blue channels.
  */
 typedef struct {

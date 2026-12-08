@@ -69,3 +69,5 @@ pressed. On exit `endwin()` restores the terminal.
 * [x] add the ability to write input and display it
 * [ ] divide the layout screen
 * [ ] implement the peer-to-peer encrypted transport
+* [ ] prepare command-line arguments for setup and helpers
+* [ ] add persistent memory (could be file like on same directory / database built)
