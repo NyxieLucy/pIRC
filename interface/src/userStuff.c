@@ -52,7 +52,7 @@ USER createNewUser() {
     user.password = NULL;
   }
   if (strcmp(linePort, "\0") == 0 || linePort == NULL) {
-    user.password = NULL;
+    user.port = NULL;
   }
   return user;
 }
@@ -75,3 +75,5 @@ int MakeUserFile(const char *path, const USER *tbnmha7ala) {
   }
   return 0;
 }
+// to do, deal with the free functions, you be freeing then using them after
+// dumbahh

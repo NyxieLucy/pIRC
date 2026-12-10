@@ -1,5 +1,18 @@
-#!/bin/bash
-out="terminal"
-n=1
-while [ -e "$out" ]; do out="terminal$((++n))"; done
-gcc -I../interface/include ../interface/src/main.c ../interface/src/tuiStack.c ../interface/include/commandLine.h ../interface/src/commandLine.c -o "$out" -lncurses
+#!/usr/bin/env bash
+set -euo pipefail
+
+base="terminal"
+out="$base"
+n=2
+
+while [ -e "$out" ]; do
+    out="${base}${n}"
+    n=$((n + 1))
+done
+
+gcc -Wall -Wextra -I../interface/include \
+    ../interface/src/main.c \
+    ../interface/src/tuiStack.c \
+    ../interface/src/commandLine.c \
+    -o "$out" \
+    -lncurses
