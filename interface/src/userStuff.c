@@ -14,7 +14,6 @@ USER createNewUser() {
   if (nread == -1) {
     printf("no username inserted\n");
   }
-  free(line);
   /*
    * done with the username part
    * now the password
@@ -27,7 +26,6 @@ USER createNewUser() {
   if (nreadPass == -1) {
     printf("no password inserted\n");
   }
-  free(linePass);
 
   /*now for the IP address of the user */
 
@@ -54,6 +52,10 @@ USER createNewUser() {
   if (strcmp(linePort, "\0") == 0 || linePort == NULL) {
     user.port = NULL;
   }
+  free(linePass);
+  free(line);
+  free(linePort);
+
   return user;
 }
 
@@ -75,5 +77,4 @@ int MakeUserFile(const char *path, const USER *tbnmha7ala) {
   }
   return 0;
 }
-// to do, deal with the free functions, you be freeing then using them after
 // dumbahh

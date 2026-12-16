@@ -1,4 +1,5 @@
 #include "../include/userStuff.h"
+#include <locale.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -15,7 +16,7 @@ void commandLineStuff(char *arguments) {
              strcmp(arguments, "--userconf") == 0) {
 
     createNewUser();
-
+    USER *user = sizeof(USER);
     MakeUserFile("Profile.md", user);
   }
   // to do: add the rest of the modes
