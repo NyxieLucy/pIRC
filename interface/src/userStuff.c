@@ -43,27 +43,27 @@ USER createNewUser() {
       .port = linePort,
   };
 
-  if (strcmp(line, "\0") == 0 || line == NULL) {
+  if (line == NULL || strcmp(line, "\0") == 0) {
     user.username = NULL;
   }
-  if (strcmp(linePass, "\0") == 0 || linePass == NULL) {
+  if (line == NULL || strcmp(linePass, "\0") == 0) {
     user.password = NULL;
   }
-  if (strcmp(linePort, "\0") == 0 || linePort == NULL) {
+  if (line == NULL || strcmp(linePort, "\0") == 0) {
     user.port = NULL;
   }
+
+  return user;
   free(linePass);
   free(line);
   free(linePort);
-
-  return user;
 }
 
 int MakeUserFile(const char *path, const USER *tbnmha7ala) {
   if (path == NULL || tbnmha7ala == NULL) {
     return -1;
   }
-  FILE *account = fopen(path, "wa");
+  FILE *account = fopen(path, "w");
   if (account == NULL) {
     perror("fopen");
     return -1;
