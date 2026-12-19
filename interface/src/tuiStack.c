@@ -10,12 +10,25 @@
 #define KEY_ESC 27
 #define SIDEBAR_WIDTH 20
 #define INPUT_HEIGHT 3
-
+#define KEY_BACKSPACE_DELETE 127
 static void InputStuff(WINDOW *inputWin) {
   int ch;
-
+  keypad(inputWin, TRUE);
+  // partie dial key functions
   while ((ch = wgetch(inputWin)) != KEY_ESC) {
-    waddch(inputWin, ch);
+
+    if (ch == KEY_BACKSPACE || ch == KEY_BACKSPACE_DELETE || ch == '\b') {
+      int x, y;
+      getyx(inputWin, y, x);
+      if (x > 0) {
+        mvwdelch(inputWin, y, x - 1);
+      }
+    } else if (ch == 11) {
+      wdeleteln(inputWin);
+    } else {
+      waddch(inputWin, ch);
+    }
+
     wrefresh(inputWin);
   }
 }
@@ -35,8 +48,7 @@ void InnitInter(void) {
 
   WINDOW *sideBar = newwin(LINES, SIDEBAR_WIDTH, 0, 0);
   WINDOW *content = newwin(contentH, contentW, 0, SIDEBAR_WIDTH);
-  WINDOW *inputWin =
-      newwin(INPUT_HEIGHT, contentW, contentH, SIDEBAR_WIDTH);
+  WINDOW *inputWin = newwin(INPUT_HEIGHT, contentW, contentH, SIDEBAR_WIDTH);
 
   keypad(inputWin, TRUE);
 
