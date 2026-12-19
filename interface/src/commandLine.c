@@ -4,7 +4,6 @@
 
 void helpCLA();
 void versionCLA();
-
 void commandLineStuff(char *arguments) {
   if (strcmp(arguments, "--help") == 0 || strcmp(arguments, "-h") == 0) {
     helpCLA();
