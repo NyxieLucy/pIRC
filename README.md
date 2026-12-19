@@ -30,18 +30,18 @@ reserved for it.
 ### repository layout
 
 ```
-interface/       terminal UI source (main + TUI helpers)
-  include/       public headers
-  src/           implementation
+interface/       terminal UI + CLI source
+  include/       public headers (tuiStack, commandLine, userStuff)
+  src/           implementation (main, tuiStack, commandLine, userStuff)
 infrastructure/  planned P2P / encryption layer (empty for now)
 resources/       notes and reference material
-tests/           test suite (to be added)
+tests/           build script / test binaries
 ```
 
 ### building
 
-There is no build system yet. `tests/compile.sh` compiles both source files
-and links against ncurses:
+There is no build system yet. `tests/compile.sh` compiles the interface
+sources and links against ncurses:
 
 ```sh
 cd tests
@@ -51,23 +51,39 @@ cd tests
 
 ### how the interface works
 
-`interface/src/main.c` just calls `InnitInter()`. That function starts
-ncurses, prints a title, and enters `InputStuff()`, a loop that waits for a
-key with `getch()`, draws it with `addch()`, and repeats until Escape is
-pressed. On exit `endwin()` restores the terminal.
+`interface/src/main.c` starts the TUI when run with no arguments
+(`InnitInter()`), or processes CLI arguments via `commandLineStuff()`.
+
+The TUI (`interface/src/tuiStack.c`) uses ncurses windows:
+* a left **sidebar** (`navigation`)
+* a main **content** pane (`pIRC`)
+* a bottom **input** pane (`> ` prompt)
+
+Input is read from the input window with `wgetch()` and echoed there until
+Escape is pressed. On exit `endwin()` restores the terminal.
+
+### command-line arguments
+
+```sh
+./terminal --help      # show help
+./terminal --version   # show version
+./terminal --userconf  # create a local user profile (Profile.md)
+```
 
 ### documentation
 
 * `README.md` - this overview
-* `UI_Resources.md` - links and notes on building the TUI
+* `resources/UI_Resources.md` - links and notes on building the TUI
 
 ### GOALS
 
 * [x] setup/organize the repo
 * [x] create a minimal Interface (blank)
-* [ ] add sections
+* [x] add sections
 * [x] add the ability to write input and display it
-* [ ] divide the layout screen
+* [x] divide the layout screen
+* [ ] make text appear in the main panel
+* [ ] implement authorization when launching the TUI
 * [ ] implement the peer-to-peer encrypted transport
 * [ ] prepare command-line arguments for setup and helpers
 * [ ] add persistent memory (could be file like on same directory / database built)
