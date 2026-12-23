@@ -62,6 +62,12 @@ The TUI (`interface/src/tuiStack.c`) uses ncurses windows:
 Input is read from the input window with `wgetch()` and echoed there until
 Escape is pressed. On exit `endwin()` restores the terminal.
 
+### screenshots
+
+![pIRC TUI](assets/TUI.png)
+
+![pIRC CLI](assets/CLI.png)
+
 ### command-line arguments
 
 ```sh
