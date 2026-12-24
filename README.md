@@ -55,9 +55,10 @@ cd tests
 (`InnitInter()`), or processes CLI arguments via `commandLineStuff()`.
 
 The TUI (`interface/src/tuiStack.c`) uses ncurses windows:
+
 * a left **sidebar** (`navigation`)
 * a main **content** pane (`pIRC`)
-* a bottom **input** pane (`> ` prompt)
+* a bottom **input** pane (`>` prompt)
 
 Input is read from the input window with `wgetch()` and echoed there until
 Escape is pressed. On exit `endwin()` restores the terminal.
@@ -93,3 +94,7 @@ Escape is pressed. On exit `endwin()` restores the terminal.
 * [ ] implement the peer-to-peer encrypted transport
 * [ ] prepare command-line arguments for setup and helpers
 * [ ] add persistent memory (could be file like on same directory / database built)
+
+#### Nix dev notes
+
+i lowkey do NOT know why it's working the way it's supposed to but aight

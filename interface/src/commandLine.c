@@ -1,3 +1,4 @@
+#include "../include/themes.h"
 #include "../include/userStuff.h"
 #include <stdio.h>
 #include <string.h>
@@ -14,7 +15,11 @@ void commandLineStuff(char *arguments) {
              strcmp(arguments, "--userconf") == 0) {
 
     USER user = createNewUser();
-    MakeUserFile("Profile.md", &user);
+    MakeUserFile(".Profile.md", &user);
+  } else if (strcmp(arguments, "--theme") == 0 ||
+             strcmp(arguments, "-t") == 0) {
+    // lauching the theme TUI
+    createThemeTUI();
   }
   // to do: add the rest of the modes
   else {

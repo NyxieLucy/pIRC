@@ -15,5 +15,6 @@ gcc -Wall -Wextra -I../interface/include \
     ../interface/src/tuiStack.c \
     ../interface/src/commandLine.c \
     ../interface/src/userStuff.c \
+    ../interface/src/themes.c \
     -o "$out" \
     -lncurses
