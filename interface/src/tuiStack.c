@@ -11,7 +11,9 @@
 #define SIDEBAR_WIDTH 20
 #define INPUT_HEIGHT 3
 #define KEY_BACKSPACE_DELETE 127
-static void InputStuff(WINDOW *inputWin) {
+#define MAINBAR
+
+static char InputStuff(WINDOW *inputWin) {
   int ch;
   keypad(inputWin, TRUE);
   // partie dial key functions
@@ -31,10 +33,13 @@ static void InputStuff(WINDOW *inputWin) {
 
     wrefresh(inputWin);
   }
+  return ch;
 }
+static void MainBarStuff(WINDOW Main, char *input) { wprintw(Main, input); }
 
 /*
  *Start the pIRC terminal UI and block until the user quits.
+ terminal stuff here
  */
 void InnitInter(void) {
   initscr();
