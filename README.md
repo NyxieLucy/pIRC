@@ -32,7 +32,7 @@ reserved for it.
 ```
 interface/       terminal UI + CLI source
   include/       public headers (tuiStack, commandLine, userStuff)
-  src/           implementation (main, tuiStack, commandLine, userStuff)
+  src/           implementation (main, tuiStack, commandLine, userStuff, themes)
 infrastructure/  planned P2P / encryption layer (empty for now)
 resources/       notes and reference material
 tests/           build script / test binaries
@@ -61,7 +61,10 @@ The TUI (`interface/src/tuiStack.c`) uses ncurses windows:
 * a bottom **input** pane (`>` prompt)
 
 Input is read from the input window with `wgetch()` and echoed there until
-Escape is pressed. On exit `endwin()` restores the terminal.
+Escape is pressed. Pressing Enter submits the line to the bottom of the main
+content pane; each new submission scrolls the older lines up (via `wscrl()`
+within the pane's interior) and clears the input line. Backspace deletes a
+character. On exit `endwin()` restores the terminal.
 
 ### screenshots
 
@@ -89,7 +92,7 @@ Escape is pressed. On exit `endwin()` restores the terminal.
 * [x] add sections
 * [x] add the ability to write input and display it
 * [x] divide the layout screen
-* [ ] make text appear in the main panel
+* [x] make text appear in the main panel
 * [ ] implement authorization when launching the TUI
 * [ ] implement the peer-to-peer encrypted transport
 * [ ] prepare command-line arguments for setup and helpers
